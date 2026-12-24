@@ -1,0 +1,995 @@
+/* ==========================================================================
+   SHANSERY — Dự án thi cuối kì I | Tệp CSS Ngoại Bộ (External CSS - Bài 13)
+   Trang web tạo bởi ĐÀO VĂN PHÚC - Lớp 12A5 | No copyright
+   ========================================================================== */
+
+/* Bộ chọn toàn cục & Biến màu CSS (Bài 15: HEX, RGB, RGBA, HSL, HSLA) */
+:root {
+    --bg-primary: #0b0d17;
+    --bg-secondary: #13172b;
+    --bg-card: rgba(22, 27, 51, 0.88);
+    --bg-glass: hsla(230, 42%, 14%, 0.82);
+    --accent-crimson: #ff2e63;
+    --accent-cyan: #08d9d6;
+    --accent-purple: hsl(271, 91%, 65%);
+    --accent-gold: #ffd166;
+    --text-main: #f8fafc;
+    --text-muted: rgb(176, 188, 214);
+    --border-soft: rgba(8, 217, 214, 0.25);
+    --border-crimson: rgba(255, 46, 99, 0.45);
+    --shadow-neon: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Định dạng nền và chữ mặc định cho trang web (Bài 14, Bài 15, Bài 18) */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-main);
+    background-color: var(--bg-primary);
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(255, 46, 99, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(8, 217, 214, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 80%, hsla(271, 91%, 65%, 0.10), transparent 45%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0 0 92px 0;
+}
+
+/* ==========================================================================
+   THANH ĐIỀU HƯỚNG & ĐẦU TRANG (Bài 7, Bài 10, Bài 18)
+   ========================================================================== */
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background-color: rgba(11, 13, 23, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.8px;
+}
+
+.brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent-crimson), var(--accent-purple));
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Bộ chọn hậu duệ (Bài 15 & Bài 17) + Lớp giả :hover, :active */
+.nav-links li a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.nav-links li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 46, 99, 0.18);
+    border-color: var(--accent-crimson);
+}
+
+.nav-links li a:active {
+    transform: scale(0.96);
+}
+
+.nav-links li a.active-page {
+    color: var(--accent-cyan);
+    background-color: rgba(8, 217, 214, 0.12);
+    border-color: var(--border-soft);
+}
+
+/* ==========================================================================
+   KHỐI BANNER ĐẦU TRANG (Theo chuẩn mẫu Bài 18 SGK Kết nối tri thức)
+   ========================================================================== */
+.banner {
+    position: relative;
+    background-color: #141933;
+    background-image:
+        linear-gradient(120deg, rgba(11, 13, 23, 0.84) 0%, rgba(19, 23, 43, 0.68) 55%, rgba(255, 46, 99, 0.28) 100%),
+        url("../images/hero-banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    text-align: center;
+    padding: 72px 24px 64px;
+    border-bottom: 2px solid var(--border-crimson);
+    overflow: hidden;
+}
+
+.banner-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.banner .eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: rgba(8, 217, 214, 0.16);
+    border: 1px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.banner h1 {
+    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    margin: 0 0 14px 0;
+    line-height: 1.2;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 46, 99, 0.45);
+}
+
+.banner-sub {
+    max-width: 760px;
+    margin: 0 auto 24px auto;
+    font-size: 1.08rem;
+    color: #e2e8f0;
+}
+
+.banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-crimson), #d91b5c);
+    color: #ffffff;
+    box-shadow: 0 6px 22px rgba(255, 46, 99, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(255, 46, 99, 0.52);
+}
+
+.btn-secondary {
+    background-color: rgba(19, 23, 43, 0.82);
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(8, 217, 214, 0.16);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   KHỐI SLOGAN 3 CỘT (.row & .block_3 - Bài 18 SGK Kết nối tri thức)
+   ========================================================================== */
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 18px 0 32px 0;
+}
+
+.block_3 {
+    flex: 1 1 280px;
+    padding: 22px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: var(--shadow-neon);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Hiệu ứng di chuột qua .block_3:hover (Luyện tập 2 - Bài 18) */
+.block_3:hover {
+    transform: translateY(-4px);
+    background-color: rgba(31, 38, 72, 0.95);
+    border-color: var(--accent-crimson);
+    color: #ffffff;
+}
+
+.block_3 h3 {
+    margin: 0 0 8px 0;
+    color: var(--accent-cyan);
+    font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   BỐ CỤC NỘI DUNG CHÍNH & THANH BÊN (Bài 7: main, section, article, aside)
+   ========================================================================== */
+.layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.lesson-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-neon);
+}
+
+.lesson-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+.lesson-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background-color: rgba(255, 46, 99, 0.16);
+    color: #ff799d;
+    border: 1px solid rgba(255, 46, 99, 0.4);
+}
+
+.lesson-tag.css-tag {
+    background-color: rgba(8, 217, 214, 0.14);
+    color: var(--accent-cyan);
+    border-color: rgba(8, 217, 214, 0.4);
+}
+
+.lesson-section h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    color: #ffffff;
+}
+
+.sidebar-aside {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.aside-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-neon);
+}
+
+.aside-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.08rem;
+    color: var(--accent-gold);
+    border-bottom: 1px dashed rgba(255, 209, 102, 0.3);
+    padding-bottom: 8px;
+}
+
+.toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.toc-list a {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.toc-list a:hover {
+    background-color: rgba(8, 217, 214, 0.14);
+    color: #ffffff;
+    padding-left: 14px;
+}
+
+/* ==========================================================================
+   TRÌNH DIỄN KIẾN THỨC TỪNG BÀI (Bài 7 - Bài 18)
+   ========================================================================== */
+.code-note {
+    background-color: #090c16;
+    border-left: 4px solid var(--accent-cyan);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.88rem;
+    color: #a5f3fc;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.mini-box {
+    background-color: rgba(11, 14, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Bài 7: Cây cấu trúc HTML */
+.dom-tree {
+    padding: 14px;
+    background-color: rgba(9, 12, 24, 0.85);
+    border: 1px dashed var(--accent-cyan);
+    border-radius: 12px;
+}
+
+.dom-tree ul {
+    list-style-type: none;
+    padding-left: 22px;
+    border-left: 1px dashed rgba(8, 217, 214, 0.4);
+    margin: 6px 0;
+}
+
+.dom-node {
+    display: inline-block;
+    padding: 3px 10px;
+    margin: 3px 0;
+    border-radius: 6px;
+    background-color: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    font-family: monospace;
+    color: #e9d5ff;
+    font-size: 0.88rem;
+}
+
+/* Bài 8: Trích dẫn và định dạng văn bản */
+blockquote.anime-quote {
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(255, 46, 99, 0.14), transparent);
+    border-left: 4px solid var(--accent-crimson);
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    color: #fce7f3;
+}
+
+mark {
+    background-color: #ffd166;
+    color: #0b0d17;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Bài 9: Danh sách & Bảng */
+.anime-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    background-color: rgba(9, 12, 24, 0.8);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.anime-table caption {
+    caption-side: top;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.anime-table th,
+.anime-table td {
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: left;
+}
+
+.anime-table thead th {
+    background-color: rgba(255, 46, 99, 0.24);
+    color: #ffffff;
+    text-align: center;
+}
+
+.anime-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.anime-table tbody tr:hover {
+    background-color: rgba(8, 217, 214, 0.12);
+}
+
+.anime-table tfoot td {
+    background-color: rgba(168, 85, 247, 0.16);
+    font-weight: 700;
+    text-align: center;
+    color: #e9d5ff;
+}
+
+/* Bài 11: Thư viện ảnh, video, audio, iframe */
+.anime-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 16px 0;
+}
+
+.anime-card {
+    margin: 0;
+    background-color: #0e1326;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-crimson);
+    box-shadow: 0 12px 28px rgba(255, 46, 99, 0.25);
+}
+
+.anime-card img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.anime-card figcaption {
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+}
+
+.media-box {
+    background-color: rgba(9, 12, 24, 0.88);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.media-box video,
+.media-box audio,
+.media-box iframe {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.iframe-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.iframe-tabs a {
+    padding: 7px 14px;
+    border-radius: 8px;
+    background-color: rgba(8, 217, 214, 0.14);
+    border: 1px solid var(--border-soft);
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.iframe-tabs a:hover {
+    background-color: rgba(255, 46, 99, 0.22);
+    border-color: var(--accent-crimson);
+    color: #ffffff;
+}
+
+/* Bài 12: Biểu mẫu (Form, Fieldset, Legend, Label, Input, Select, Textarea) */
+.anime-form fieldset {
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    background-color: rgba(9, 12, 24, 0.55);
+}
+
+.anime-form legend {
+    padding: 3px 12px;
+    background-color: rgba(255, 46, 99, 0.2);
+    border: 1px solid var(--accent-crimson);
+    border-radius: 8px;
+    color: #ffd6e0;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.anime-form input[type="text"],
+.anime-form input[type="password"],
+.anime-form input[type="email"],
+.anime-form input[type="number"],
+.anime-form input[type="date"],
+.anime-form select,
+.anime-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: #0b0f1f;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+/* Lớp giả :focus (Bài 17) */
+.anime-form input:focus,
+.anime-form select:focus,
+.anime-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(8, 217, 214, 0.22);
+}
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.choice-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.form-result-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: rgba(8, 217, 214, 0.12);
+    border: 1px solid var(--accent-cyan);
+    display: none;
+}
+
+/* Bài 14: Trình diễn phông chữ và định dạng văn bản CSS */
+.font-serif { font-family: Georgia, "Times New Roman", serif; }
+.font-sans { font-family: Arial, Helvetica, sans-serif; }
+.font-mono { font-family: "Courier New", Consolas, monospace; }
+.font-cursive { font-family: "Comic Sans MS", cursive, sans-serif; }
+.font-fantasy { font-family: Impact, fantasy, sans-serif; letter-spacing: 1px; }
+
+.text-demo-prose {
+    text-align: justify;
+    text-indent: 2em;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.small-caps-demo {
+    font-variant: small-caps;
+    letter-spacing: 1.5px;
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+/* Bài 15: Bảng màu & Độ mờ & Ảnh nền */
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.swatch {
+    padding: 14px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.swatch-name { background-color: crimson; }
+.swatch-hex { background-color: #08d9d6; color: #09101d; text-shadow: none; }
+.swatch-rgb { background-color: rgb(168, 85, 247); }
+.swatch-rgba { background-color: rgba(255, 46, 99, 0.45); }
+.swatch-hsl { background-color: hsl(43, 100%, 60%); color: #111827; text-shadow: none; }
+.swatch-hsla { background-color: hsla(195, 95%, 50%, 0.35); }
+
+.opacity-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.opacity-item {
+    flex: 1 1 140px;
+    background-color: var(--accent-crimson);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.bg-demo-card {
+    margin-top: 14px;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background-image:
+        linear-gradient(rgba(11, 13, 23, 0.65), rgba(11, 13, 23, 0.85)),
+        url("../images/anime-card-1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Bài 16: Mô hình hộp (Box Model) & Thuộc tính display */
+.box-model-outer {
+    background-color: rgba(255, 209, 102, 0.16);
+    border: 2px dashed var(--accent-gold);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.box-model-margin {
+    margin: 16px auto;
+    max-width: 520px;
+    background-color: rgba(255, 46, 99, 0.2);
+    border: 6px solid var(--accent-crimson);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.box-model-content {
+    background-color: rgba(8, 217, 214, 0.22);
+    border: 2px dotted var(--accent-cyan);
+    padding: 14px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.border-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.b-solid { border: 3px solid var(--accent-cyan); padding: 10px 14px; border-radius: 8px; }
+.b-dashed { border: 3px dashed var(--accent-crimson); padding: 10px 14px; border-radius: 8px; }
+.b-dotted { border: 3px dotted var(--accent-gold); padding: 10px 14px; border-radius: 8px; }
+.b-double { border: 5px double var(--accent-purple); padding: 10px 14px; border-radius: 8px; }
+
+.inline-demo {
+    display: inline;
+    background-color: rgba(8, 217, 214, 0.22);
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: var(--accent-cyan);
+}
+
+.block-demo {
+    display: block;
+    background-color: rgba(168, 85, 247, 0.22);
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+.inline-block-demo {
+    display: inline-block;
+    width: 190px;
+    padding: 8px 12px;
+    margin: 4px;
+    background-color: rgba(255, 46, 99, 0.22);
+    border: 1px solid var(--accent-crimson);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Bài 17: Độ ưu tiên bộ chọn (Element, Class, ID, Inline, !important, Pseudo) */
+.spec-arena p {
+    color: #38bdf8;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(15, 23, 42, 0.85);
+    margin: 8px 0;
+}
+
+.spec-arena .lop-uu-tien {
+    color: #4ade80;
+    border-left: 4px solid #4ade80;
+}
+
+.spec-arena #id-uu-tien {
+    color: #facc15;
+    border-left: 4px solid #facc15;
+}
+
+.spec-arena [data-rank="S"] {
+    color: #c084fc;
+    border-left: 4px solid #c084fc;
+}
+
+.spec-arena .important-win {
+    color: #ff2e63 !important;
+    border-left: 4px solid #ff2e63 !important;
+    font-weight: 700;
+}
+
+/* Bộ chọn phần tử anh em & con trực tiếp (Bài 15 & Bài 17) */
+.combinator-box > h4 {
+    color: var(--accent-gold);
+    margin: 0 0 6px 0;
+}
+
+.combinator-box > h4 + p {
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+.combinator-box > h4 ~ p.sibling-item {
+    border-left: 3px solid var(--accent-purple);
+    padding-left: 10px;
+}
+
+/* Phần tử giả ::first-letter, ::first-line, ::before, ::after */
+p.anime-dropcap::first-letter {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--accent-crimson);
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+}
+
+p.anime-dropcap::first-line {
+    color: #bae6fd;
+    font-weight: 600;
+}
+
+.badge-pseudo::before {
+    content: "★ ";
+    color: var(--accent-gold);
+}
+
+.badge-pseudo::after {
+    content: " [CSS ::after]";
+    font-size: 0.78rem;
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   THANH PHÁT NHẠC NỀN CỐ ĐỊNH DƯỚI CÙNG
+   ========================================================================== */
+.bgm-dock {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 1000;
+    background: linear-gradient(90deg, rgba(14, 18, 36, 0.96), rgba(28, 16, 40, 0.96));
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--accent-crimson);
+    box-shadow: 0 8px 32px rgba(255, 46, 99, 0.28), 0 0 24px rgba(8, 217, 214, 0.14);
+    border-radius: 16px;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bgm-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.eq-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+}
+
+.eq-bars span {
+    display: inline-block;
+    width: 4px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to top, var(--accent-crimson), var(--accent-cyan));
+    transition: height 0.2s ease;
+}
+
+.eq-bars.is-playing span:nth-child(1) { animation: eqPulse 0.65s infinite alternate; }
+.eq-bars.is-playing span:nth-child(2) { animation: eqPulse 0.45s 0.15s infinite alternate; }
+.eq-bars.is-playing span:nth-child(3) { animation: eqPulse 0.75s 0.25s infinite alternate; }
+.eq-bars.is-playing span:nth-child(4) { animation: eqPulse 0.55s 0.08s infinite alternate; }
+
+@keyframes eqPulse {
+    from { height: 5px; }
+    to { height: 22px; }
+}
+
+.bgm-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.bgm-sub {
+    font-size: 0.78rem;
+    color: var(--accent-cyan);
+}
+
+.bgm-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 360px;
+    justify-content: flex-end;
+}
+
+.bgm-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-crimson);
+    background-color: rgba(255, 46, 99, 0.22);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bgm-btn:hover {
+    background-color: var(--accent-crimson);
+}
+
+.bgm-audio-native {
+    height: 34px;
+    max-width: 280px;
+}
+
+/* ==========================================================================
+   CHÂN TRANG (Footer - Bài 7 & Bài 18)
+   ========================================================================== */
+footer.site-footer {
+    margin-top: 32px;
+    background-color: #080a12;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+    padding: 26px 20px;
+    color: var(--text-muted);
+}
+
+footer.site-footer a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+footer.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive cho màn hình vừa và nhỏ */
+@media (max-width: 960px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-aside {
+        position: static;
+    }
+}

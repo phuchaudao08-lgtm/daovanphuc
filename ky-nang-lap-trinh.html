@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỹ Năng Lập Trình (Bài 7 – Bài 18) — shansery</title>
+
+    <!-- Cách 3 (Bài 13): CSS Ngoại bộ (External CSS) -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Cách 2 (Bài 13): CSS Nội trang (Internal CSS) -->
+    <style>
+        .internal-css-demo {
+            background-color: hsla(271, 91%, 65%, 0.16);
+            border: 2px solid #a855f7;
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #f3e8ff;
+        }
+
+        /* Quy tắc thứ tự cuối cùng (Cascading - Bài 17) */
+        .cascade-demo {
+            color: #38bdf8;
+        }
+        .cascade-demo {
+            color: #ffd166;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- ==================================================================
+         THANH ĐIỀU HƯỚNG 3 MỤC CHÍNH
+         ================================================================== -->
+    <nav class="top-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="brand-logo">
+            <span class="brand-badge">DỰ ÁN CUỐI KÌ I</span>
+            <span>shansery</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="ky-nang-lap-trinh.html" class="active-page">Kỹ năng lập trình</a></li>
+            <li><a href="clb-anime.html">CLB Anime</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================================================================
+         BANNER ĐẦU TRANG
+         ================================================================== -->
+    <header class="banner">
+        <div class="banner-inner">
+            <span class="eyebrow">Tin Học 12 &bull; Kết Nối Tri Thức &bull; Bài 7 – Bài 18</span>
+            <h1>Kỹ Năng Lập Trình Web &amp; Toàn Bộ Mã Nguồn</h1>
+            <p class="banner-sub">
+                Hệ thống đầy đủ lý thuyết, ví dụ minh họa trực quan và toàn bộ đoạn mã HTML5 / CSS3 của cả 12 bài học (Bài 7 đến Bài 18).
+            </p>
+            <div class="banner-actions">
+                <a href="#bai-7" class="btn-primary">📘 Bắt đầu từ Bài 7</a>
+                <a href="#bai-13" class="btn-secondary">🎨 Phần CSS (Bài 13–18)</a>
+                <a href="#ma-tran" class="btn-secondary">📋 Bảng tổng hợp code</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="row" aria-label="Tóm tắt 3 giai đoạn">
+            <article class="block_3">
+                <h3>Phần 1: Cấu Trúc HTML (Bài 7–12)</h3>
+                <p>Từ khung tài liệu cơ bản, định dạng văn bản, danh sách, bảng, liên kết, đa phương tiện đến biểu mẫu nhập liệu.</p>
+            </article>
+            <article class="block_3">
+                <h3>Phần 2: Định Dạng CSS (Bài 13–17)</h3>
+                <p>3 cách chèn CSS, 5 họ phông chữ, 6 hệ màu, mô hình hộp Box Model, thuộc tính <code>display</code> và độ ưu tiên bộ chọn.</p>
+            </article>
+            <article class="block_3">
+                <h3>Phần 3: Tổng Hợp Thiết Kế (Bài 18)</h3>
+                <p>Kết hợp HTML &amp; <code>styles.css</code> tạo website hoàn chỉnh gồm Banner, Slogan 3 cột, Nội dung và Chân trang.</p>
+            </article>
+        </section>
+
+        <div class="layout-grid">
+            <main class="content">
+
+                <!-- ==================== BÀI 7 ==================== -->
+                <section id="bai-7" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 7: HTML và cấu trúc trang web</h2>
+                        <span class="lesson-tag">HTML • Bài 7</span>
+                    </div>
+                    <p>
+                        <strong>HTML</strong> (<em>HyperText Markup Language</em>) là ngôn ngữ đánh dấu siêu văn bản quy định cấu trúc cây
+                        của trang web. Tài liệu HTML gồm khai báo <code>&lt;!DOCTYPE html&gt;</code>, phần tử gốc <code>&lt;html&gt;</code>,
+                        phần đầu <code>&lt;head&gt;</code> (chứa <code>&lt;meta charset="UTF-8"&gt;</code>, <code>&lt;title&gt;</code>)
+                        và phần thân <code>&lt;body&gt;</code> chứa các thẻ ngữ nghĩa (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+                        <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>,
+                        <code>&lt;footer&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>) và chú thích <code>&lt;!-- ... --&gt;</code>.
+                    </p>
+                    <div class="grid-2">
+                        <div class="mini-box">
+                            <strong style="color: #08d9d6;">Mã nguồn HTML chuẩn Bài 7:</strong>
+<pre class="code-note"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Trang web Anime - shansery&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Đây là chú thích HTML --&gt;
+    &lt;header&gt;Đầu trang &lt;span&gt;nổi bật&lt;/span&gt;&lt;/header&gt;
+    &lt;nav&gt;Thanh điều hướng&lt;/nav&gt;
+    &lt;main&gt;
+        &lt;section&gt;&lt;article&gt;Bài viết Anime&lt;/article&gt;&lt;/section&gt;
+        &lt;aside&gt;Thanh bên&lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;div&gt;Khối gom nhóm div&lt;/div&gt;
+    &lt;footer&gt;Chân trang&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                        <div class="dom-tree" aria-label="Cây cấu trúc HTML">
+                            <strong style="color: #ffd166;">Sơ đồ cây HTML (Gốc, Cha, Con, Anh em):</strong>
+                            <div><span class="dom-node">&lt;html&gt; (Phần tử gốc)</span>
+                                <ul>
+                                    <li><span class="dom-node">&lt;head&gt; (Con của html)</span>
+                                        <ul>
+                                            <li><span class="dom-node">&lt;meta charset="UTF-8"&gt;</span></li>
+                                            <li><span class="dom-node">&lt;title&gt;...&lt;/title&gt;</span></li>
+                                        </ul>
+                                    </li>
+                                    <li><span class="dom-node">&lt;body&gt; (Anh em với head)</span>
+                                        <ul>
+                                            <li><span class="dom-node">&lt;header&gt;</span> &amp; <span class="dom-node">&lt;nav&gt;</span></li>
+                                            <li><span class="dom-node">&lt;main&gt;</span> &rarr; <span class="dom-node">&lt;section&gt;</span> / <span class="dom-node">&lt;article&gt;</span></li>
+                                            <li><span class="dom-node">&lt;aside&gt;</span> &amp; <span class="dom-node">&lt;footer&gt;</span></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p style="margin-bottom: 0; font-size: 0.9rem;">
+                                Thẻ <code>&lt;div&gt;</code> tạo khối xuống dòng, còn <code>&lt;span&gt;</code> là <span style="color: #ff2e63; font-weight: bold;">thẻ nội dòng không ngắt dòng</span>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 8 ==================== -->
+                <section id="bai-8" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 8: Định dạng văn bản</h2>
+                        <span class="lesson-tag">HTML • Bài 8</span>
+                    </div>
+                    <p>
+                        Bao gồm 6 cấp tiêu đề <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, đoạn văn <code>&lt;p&gt;</code>,
+                        xuống dòng <code>&lt;br&gt;</code>, kẻ ngang <code>&lt;hr&gt;</code> cùng các thẻ định dạng ký tự:
+                        <code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;em&gt;</code>,
+                        <code>&lt;u&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;del&gt;</code>,
+                        <code>&lt;mark&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;small&gt;</code>,
+                        <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code> và <code>&lt;code&gt;</code>.
+                    </p>
+                    <div class="grid-2">
+                        <div class="mini-box">
+                            <strong style="color: #08d9d6;">Mã nguồn HTML Bài 8:</strong>
+<pre class="code-note"><code>&lt;h1&gt;Tiêu đề cấp 1&lt;/h1&gt; ... &lt;h6&gt;Tiêu đề cấp 6&lt;/h6&gt;
+&lt;p&gt;
+  &lt;b&gt;Đậm&lt;/b&gt;, &lt;strong&gt;Nhấn mạnh&lt;/strong&gt;, &lt;i&gt;Nghiêng&lt;/i&gt;, &lt;em&gt;Ngữ nghĩa&lt;/em&gt;,&lt;br&gt;
+  &lt;u&gt;Gạch chân&lt;/u&gt;, &lt;ins&gt;Chèn mới&lt;/ins&gt;, &lt;s&gt;Gạch bỏ&lt;/s&gt;, &lt;del&gt;Cũ&lt;/del&gt;,&lt;br&gt;
+  &lt;mark&gt;Tô sáng&lt;/mark&gt;, H&lt;sub&gt;2&lt;/sub&gt;O, 10&lt;sup&gt;6&lt;/sup&gt;, &lt;small&gt;Chú thích&lt;/small&gt;
+&lt;/p&gt;
+&lt;hr&gt;
+&lt;blockquote&gt;Trích dẫn câu nói Anime&lt;/blockquote&gt;</code></pre>
+                        </div>
+                        <div class="mini-box">
+                            <h1 style="font-size: 1.35rem; margin: 2px 0; color: #ff2e63;">H1 — Đại Hội Anime</h1>
+                            <h2 style="font-size: 1.18rem; margin: 2px 0; color: #08d9d6;">H2 — Chương Mùa Đông</h2>
+                            <h3 style="font-size: 1.05rem; margin: 2px 0;">H3 — Đội Hình Nhân Vật</h3>
+                            <h4 style="font-size: 0.96rem; margin: 2px 0;">H4 — Chỉ Số Sức Mạnh</h4>
+                            <h5 style="font-size: 0.88rem; margin: 2px 0;">H5 — Ghi Chú Tác Giả</h5>
+                            <h6 style="font-size: 0.80rem; margin: 2px 0 8px 0; color: #94a3b8;">H6 — Mã Lưu Trữ</h6>
+                            <p style="margin: 0;">
+                                <b>In đậm</b> • <strong>Nhấn mạnh</strong> • <i>In nghiêng</i> • <em>Ngữ nghĩa</em> •
+                                <u>Gạch chân</u> • <ins>Chèn thêm</ins> • <s>Gạch ngang</s> • <del>20:00</del> &rarr; <mark>22:30</mark><br>
+                                Công thức: H<sub>2</sub>O &amp; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> • Chỉ số trên: 10<sup>6</sup> • <small>Chữ nhỏ</small>
+                            </p>
+                            <hr style="border: 0; border-top: 1px dashed rgba(8, 217, 214, 0.4); margin: 10px 0;">
+                            <blockquote class="anime-quote" style="margin: 0;">
+                                “Xuyên suốt trời đất, chỉ mình ta là Độc Tôn.” — <cite>Gojo Satoru</cite>
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 9 ==================== -->
+                <section id="bai-9" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 9: Tạo danh sách, bảng</h2>
+                        <span class="lesson-tag">HTML • Bài 9</span>
+                    </div>
+                    <p>
+                        Gồm danh sách không thứ tự (<code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>), danh sách có thứ tự
+                        (<code>&lt;ol&gt;</code> với thuộc tính <code>type</code>, <code>start</code>), danh sách mô tả
+                        (<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>) và bảng dữ liệu
+                        (<code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
+                        <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>,
+                        <code>border</code>, <code>colspan</code>, <code>rowspan</code>).
+                    </p>
+<pre class="code-note"><code>&lt;ul style="list-style-type: square;"&gt;&lt;li&gt;Hành động&lt;/li&gt;&lt;li&gt;Giả tưởng&lt;/li&gt;&lt;/ul&gt;
+&lt;ol type="I" start="1"&gt;&lt;li&gt;Solo Leveling&lt;/li&gt;&lt;li&gt;Jujutsu Kaisen&lt;/li&gt;&lt;/ol&gt;
+&lt;dl&gt;&lt;dt&gt;OST&lt;/dt&gt;&lt;dd&gt;Nhạc nền gốc của Anime&lt;/dd&gt;&lt;/dl&gt;
+
+&lt;table border="1"&gt;
+  &lt;caption&gt;Bảng xếp hạng Anime&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;Ngày&lt;/th&gt;&lt;th colspan="2"&gt;Thông tin&lt;/th&gt;&lt;/tr&gt;...&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Thứ Bảy&lt;/td&gt;&lt;td&gt;Solo Leveling&lt;/td&gt;&lt;td&gt;9.5&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan="3"&gt;Cập nhật theo mùa Anime&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+                    <div class="grid-3">
+                        <div class="mini-box">
+                            <h3 style="margin-top: 0; color: #ff2e63;">Danh sách &lt;ul&gt;</h3>
+                            <ul style="list-style-type: square;">
+                                <li>Hành động (Action / Shonen)</li>
+                                <li>Giả tưởng (Fantasy / Magic)</li>
+                                <li>Âm nhạc (OST / AMV)</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3 style="margin-top: 0; color: #08d9d6;">Danh sách &lt;ol&gt;</h3>
+                            <ol type="I" start="1">
+                                <li>Solo Leveling</li>
+                                <li>Jujutsu Kaisen</li>
+                                <li>Frieren</li>
+                            </ol>
+                        </div>
+                        <div class="mini-box">
+                            <h3 style="margin-top: 0; color: #ffd166;">Danh sách &lt;dl&gt;</h3>
+                            <dl style="margin: 0;">
+                                <dt><strong>OST</strong></dt>
+                                <dd style="margin-left: 14px; color: #cbd5e1;">Nhạc nền chính thức của bộ phim Anime.</dd>
+                                <dt><strong>AMV</strong></dt>
+                                <dd style="margin-left: 14px; color: #cbd5e1;">Video cắt ghép cảnh Anime theo giai điệu.</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <table class="anime-table" border="1">
+                        <caption>Ví dụ bảng gộp hàng (rowspan) và gộp cột (colspan)</caption>
+                        <thead>
+                            <tr>
+                                <th rowspan="2">Ngày chiếu</th>
+                                <th rowspan="2">Tên Anime</th>
+                                <th colspan="2">Thông tin chi tiết</th>
+                            </tr>
+                            <tr>
+                                <th>Studio</th>
+                                <th>Điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Thứ Bảy</td>
+                                <td>Solo Leveling</td>
+                                <td>A-1 Pictures</td>
+                                <td>9.5 / 10</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">Chủ Nhật (rowspan="2")</td>
+                                <td>Jujutsu Kaisen</td>
+                                <td>MAPPA</td>
+                                <td>9.7 / 10</td>
+                            </tr>
+                            <tr>
+                                <td>Frieren</td>
+                                <td>Madhouse</td>
+                                <td>9.6 / 10</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">Ví dụ thẻ <code>&lt;tfoot&gt;</code> kết hợp <code>colspan="4"</code></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </section>
+
+                <!-- ==================== BÀI 10 ==================== -->
+                <section id="bai-10" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 10: Tạo liên kết</h2>
+                        <span class="lesson-tag">HTML • Bài 10</span>
+                    </div>
+                    <p>
+                        Thẻ <code>&lt;a&gt;</code> với <code>href</code>, <code>target="_blank"</code>, neo nội bộ theo <code>id</code>
+                        (<code>#bai-12</code>, <code>#top</code>), liên kết đa trang, giao thức <code>mailto:</code>, <code>tel:</code>,
+                        dùng ảnh làm liên kết và điều hướng vào khung <code>target="khung_code"</code>.
+                    </p>
+                    <div class="grid-2">
+                        <div class="mini-box">
+<pre class="code-note" style="margin-top: 0;"><code>&lt;a href="#bai-12"&gt;Nhảy xuống Bài 12&lt;/a&gt;
+&lt;a href="index.html"&gt;Về Trang chủ&lt;/a&gt;
+&lt;a href="https://anilist.co" target="_blank"&gt;Mở tab mới&lt;/a&gt;
+&lt;a href="mailto:shansery.anime@example.com"&gt;Email&lt;/a&gt;
+&lt;a href="tel:+84901234567"&gt;Gọi điện&lt;/a&gt;
+&lt;a href="index.html"&gt;&lt;img src="images/anime-card-2.jpg" alt="Anime"&gt;&lt;/a&gt;</code></pre>
+                        </div>
+                        <div class="mini-box">
+                            <ul>
+                                <li><b>Neo nội bộ:</b> <a href="#bai-12" style="color: #08d9d6;">Xuống Bài 12</a> | <a href="#top" style="color: #ffd166;">Lên đầu trang</a></li>
+                                <li><b>Chuyển trang:</b> <a href="index.html" style="color: #ff799d;">Trang chủ</a> • <a href="clb-anime.html" style="color: #ff799d;">CLB Anime</a></li>
+                                <li><b>Mở tab mới:</b> <a href="https://anilist.co" target="_blank" rel="noopener noreferrer" style="color: #08d9d6;">AniList &nearr;</a></li>
+                                <li><b>Email &amp; SĐT:</b> <a href="mailto:shansery.anime@example.com" style="color: #a5f3fc;">shansery.anime@example.com</a> • <a href="tel:+84901234567" style="color: #a5f3fc;">0901 234 567</a></li>
+                            </ul>
+                            <div style="text-align: center;">
+                                <a href="index.html#bo-suu-tap" title="Nhấn ảnh về Bộ sưu tập">
+                                    <img src="images/anime-card-2.jpg" alt="Liên kết bằng hình ảnh Anime" width="110" height="150" style="border-radius: 8px; border: 2px solid #08d9d6; object-fit: cover;">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 11 ==================== -->
+                <section id="bai-11" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 11: Chèn tệp tin đa phương tiện &amp; khung nội tuyến</h2>
+                        <span class="lesson-tag">HTML • Bài 11</span>
+                    </div>
+                    <p>
+                        Sử dụng 4 loại thẻ đa phương tiện: <code>&lt;img&gt;</code> (kèm <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>),
+                        <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code> (với <code>controls</code>, <code>autoplay</code>, <code>loop</code>,
+                        <code>muted</code>, <code>poster</code>, <code>width</code>, <code>height</code>, <code>&lt;source&gt;</code>) và
+                        <code>&lt;iframe&gt;</code> (kết hợp <code>name</code> và <code>target</code>).
+                    </p>
+<pre class="code-note"><code>&lt;figure&gt;
+  &lt;img src="images/anime-card-1.jpg" alt="Solo Leveling" width="460" height="609"&gt;
+  &lt;figcaption&gt;Ảnh minh họa thẻ img&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;audio controls loop autoplay preload="auto"&gt;
+  &lt;source src="media/anime-bgm.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video controls width="640" height="360" poster="images/hero-banner.jpg" muted loop&gt;
+  &lt;source src="media/anime-teaser.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;a href="khung-lich-chieu.html" target="khung_code"&gt;Đổi nội dung Iframe&lt;/a&gt;
+&lt;iframe src="khung-nhung.html" name="khung_code" width="100%" height="260" title="Khung nội tuyến"&gt;&lt;/iframe&gt;</code></pre>
+
+                    <div class="grid-2">
+                        <div class="media-box">
+                            <figure style="margin: 0;">
+                                <img src="images/anime-card-1.jpg" alt="Ví dụ thẻ img Bài 11" width="460" height="609" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px;">
+                                <figcaption style="margin-top: 8px; font-size: 0.9rem;">Minh họa <code>&lt;figure&gt;</code> + <code>&lt;img&gt;</code> + <code>&lt;figcaption&gt;</code></figcaption>
+                            </figure>
+                        </div>
+                        <div class="media-box">
+                            <video controls width="640" height="360" poster="images/hero-banner.jpg" muted loop style="max-height: 220px; background: #000;">
+                                <source src="media/anime-teaser.mp4" type="video/mp4">
+                            </video>
+                            <p style="margin: 8px 0 0 0; font-size: 0.88rem; color: #cbd5e1;">Thẻ <code>&lt;video&gt;</code> kèm <code>poster</code>, <code>controls</code>, <code>muted</code>, <code>loop</code>.</p>
+                        </div>
+                    </div>
+
+                    <div class="media-box">
+                        <div class="iframe-tabs">
+                            <a href="khung-nhung.html" target="khung_code">Xem giới thiệu Iframe</a>
+                            <a href="khung-lich-chieu.html" target="khung_code">Xem lịch chiếu trong Iframe</a>
+                        </div>
+                        <iframe src="khung-nhung.html" name="khung_code" width="100%" height="250" title="Khung nội tuyến minh họa Bài 11" style="border: 1px solid rgba(8, 217, 214, 0.35); background: #0b0e1c;"></iframe>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 12 ==================== -->
+                <section id="bai-12" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 12: Tạo biểu mẫu (Form)</h2>
+                        <span class="lesson-tag">HTML • Bài 12</span>
+                    </div>
+                    <p>
+                        Biểu mẫu sử dụng <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>,
+                        <code>&lt;label for&gt;</code>, <code>&lt;input&gt;</code> (<code>text</code>, <code>password</code>, <code>email</code>,
+                        <code>number</code>, <code>date</code>, <code>color</code>, <code>range</code>, <code>radio</code>, <code>checkbox</code>,
+                        <code>file</code>, <code>submit</code>, <code>reset</code>), <code>&lt;select&gt;</code>, <code>&lt;optgroup&gt;</code>,
+                        <code>&lt;option&gt;</code>, <code>&lt;textarea&gt;</code> và <code>&lt;button&gt;</code>.
+                    </p>
+<pre class="code-note"><code>&lt;form action="#" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Thông tin thành viên&lt;/legend&gt;
+    &lt;label for="ho-ten"&gt;Họ tên:&lt;/label&gt;
+    &lt;input type="text" id="ho-ten" name="ho_ten" required&gt;
+    &lt;input type="password" name="mat_khau"&gt;
+    &lt;input type="email" name="email"&gt;
+    &lt;input type="number" min="0" max="5000"&gt;
+    &lt;input type="date"&gt; &lt;input type="color"&gt; &lt;input type="range"&gt; &lt;input type="file"&gt;
+    &lt;input type="radio" name="vai_tro"&gt; &lt;input type="checkbox" name="ky_nang"&gt;
+    &lt;select&gt;&lt;optgroup label="Nhóm"&gt;&lt;option&gt;Solo Leveling&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;
+    &lt;textarea rows="3" cols="40"&gt;&lt;/textarea&gt;
+    &lt;button type="submit"&gt;Gửi&lt;/button&gt; &lt;input type="submit" value="Gửi"&gt; &lt;input type="reset" value="Đặt lại"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+
+                    <form id="anime-club-form" class="anime-form" action="#" method="post">
+                        <fieldset>
+                            <legend>Chạy thử Biểu mẫu Bài 12</legend>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="ho-ten">Họ và tên (type="text"):</label>
+                                    <input type="text" id="ho-ten" name="ho_ten" placeholder="Nhập họ tên" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-tv">Email (type="email"):</label>
+                                    <input type="email" id="email-tv" name="email_tv" placeholder="tenban@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mat-khau">Mật khẩu (type="password"):</label>
+                                    <input type="password" id="mat-khau" name="mat_khau" placeholder="••••••">
+                                </div>
+                                <div class="form-group">
+                                    <label for="so-tap">Số Anime đã xem (type="number"):</label>
+                                    <input type="number" id="so-tap" name="so_tap" min="0" max="5000" value="14">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ngay-gia-nhap">Ngày tham gia (type="date"):</label>
+                                    <input type="date" id="ngay-gia-nhap" name="ngay_gia_nhap">
+                                </div>
+                                <div class="form-group">
+                                    <label for="anime-yeu-thich">Anime yêu thích (&lt;select&gt;):</label>
+                                    <select id="anime-yeu-thich" name="anime_yeu_thich">
+                                        <optgroup label="Hành động">
+                                            <option value="Solo Leveling">Solo Leveling</option>
+                                            <option value="Jujutsu Kaisen">Jujutsu Kaisen</option>
+                                            <option value="Attack on Titan">Attack on Titan</option>
+                                            <option value="Chainsaw Man">Chainsaw Man</option>
+                                        </optgroup>
+                                        <optgroup label="Phiêu lưu &amp; Âm nhạc">
+                                            <option value="Frieren">Frieren</option>
+                                            <option value="One Piece">One Piece</option>
+                                            <option value="Bocchi the Rock!">Bocchi the Rock!</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid-3">
+                                <div class="form-group">
+                                    <label for="mau-the">Màu thẻ (type="color"):</label><br>
+                                    <input type="color" id="mau-the" name="mau_the" value="#ff2e63" style="height: 38px; width: 90px; border-radius: 6px; border: 1px solid #08d9d6; background: #0b0f1f;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="muc-do">Mức yêu thích (type="range"):</label>
+                                    <input type="range" id="muc-do" name="muc_do" min="1" max="10" value="9" style="width: 100%;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tep-anh">Ảnh đại diện (type="file"):</label>
+                                    <input type="file" id="tep-anh" name="tep_anh" accept="image/*" style="color: #cbd5e1;">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ban tham gia (type="radio"):</label>
+                                <div class="choice-row">
+                                    <label><input type="radio" name="vai_tro" value="Lập trình Web HTML/CSS" checked> Lập trình Web HTML/CSS</label>
+                                    <label><input type="radio" name="vai_tro" value="Biên tập Video Anime"> Biên tập Video Anime</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Chủ đề quan tâm (type="checkbox"):</label>
+                                <div class="choice-row">
+                                    <label><input type="checkbox" name="the_loai" value="HTML5" checked> HTML5</label>
+                                    <label><input type="checkbox" name="the_loai" value="CSS3" checked> CSS3</label>
+                                    <label><input type="checkbox" name="the_loai" value="Music"> Âm nhạc</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gioi-thieu">Ghi chú (&lt;textarea&gt;):</label>
+                                <textarea id="gioi-thieu" name="gioi_thieu" rows="3" cols="40" placeholder="Nhập lời nhắn..."></textarea>
+                            </div>
+
+                            <div class="banner-actions" style="justify-content: flex-start;">
+                                <button type="submit" class="btn-primary">Gửi (&lt;button&gt;)</button>
+                                <input type="submit" value="Gửi (&lt;input submit&gt;)" class="btn-secondary">
+                                <input type="reset" value="Đặt lại (&lt;input reset&gt;)" class="btn-secondary">
+                            </div>
+                        </fieldset>
+                    </form>
+                    <div id="form-result" class="form-result-box" aria-live="polite"></div>
+                </section>
+
+                <!-- ==================== BÀI 13 ==================== -->
+                <section id="bai-13" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 13: Khái niệm, vai trò của CSS</h2>
+                        <span class="lesson-tag css-tag">CSS • Bài 13</span>
+                    </div>
+                    <p>
+                        <strong>CSS</strong> (<em>Cascading Style Sheets</em>) giúp tách biệt nội dung (HTML) và định dạng giao diện (CSS).
+                        Cú pháp gồm bộ chọn và vùng mô tả: <code>bo_chon { thuoc_tinh: gia_tri; }</code>, chú thích bằng <code>/* ... */</code>.
+                    </p>
+<pre class="code-note"><code>/* 1. CSS Nội tuyến (Inline CSS) */
+&lt;div style="border-color: #ff2e63; color: white;"&gt;...&lt;/div&gt;
+
+/* 2. CSS Nội trang (Internal CSS - đặt trong &lt;head&gt;) */
+&lt;style&gt;
+  .internal-css-demo { border: 2px solid #a855f7; color: #f3e8ff; }
+&lt;/style&gt;
+
+/* 3. CSS Ngoại bộ (External CSS - liên kết tệp .css riêng) */
+&lt;link rel="stylesheet" href="css/styles.css"&gt;</code></pre>
+                    <div class="grid-3">
+                        <div class="mini-box" style="border-color: #ff2e63; background-color: rgba(255, 46, 99, 0.14);">
+                            <strong>1. Inline CSS</strong><br>
+                            Dùng trực tiếp thuộc tính <code>style="..."</code> trên thẻ HTML.
+                        </div>
+                        <div class="internal-css-demo">
+                            <strong>2. Internal CSS</strong><br>
+                            Viết trong thẻ <code>&lt;style&gt;</code> ở <code>&lt;head&gt;</code>.
+                        </div>
+                        <div class="mini-box">
+                            <strong>3. External CSS</strong><br>
+                            Liên kết tệp <code>css/styles.css</code> bằng thẻ <code>&lt;link&gt;</code>.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 14 ==================== -->
+                <section id="bai-14" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 14: Định dạng văn bản bằng CSS</h2>
+                        <span class="lesson-tag css-tag">CSS • Bài 14</span>
+                    </div>
+                    <p>
+                        Thiết lập 5 nhóm phông chữ (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, <code>cursive</code>,
+                        <code>fantasy</code>), cỡ chữ <code>font-size</code>, độ đậm <code>font-weight</code>, kiểu nghiêng <code>font-style</code>,
+                        hoa nhỏ <code>font-variant</code>, màu chữ <code>color</code>, căn lề <code>text-align</code>, khoảng cách dòng
+                        <code>line-height</code>, thụt đầu dòng <code>text-indent</code>, trang trí chữ <code>text-decoration</code>,
+                        <code>letter-spacing</code>, <code>text-transform</code> và <code>text-shadow</code>.
+                    </p>
+<pre class="code-note"><code>.van-ban {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: bold;
+  font-style: italic;
+  font-variant: small-caps;
+  text-align: justify;
+  text-indent: 2em;
+  line-height: 1.8;
+  text-decoration: underline;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px #ff2e63;
+}</code></pre>
+                    <div class="grid-2">
+                        <div class="mini-box">
+                            <p class="font-serif">1. <code>serif</code>: shansery Anime Archive</p>
+                            <p class="font-sans">2. <code>sans-serif</code>: shansery Anime Archive</p>
+                            <p class="font-mono">3. <code>monospace</code>: shansery Anime Archive</p>
+                            <p class="font-cursive">4. <code>cursive</code>: shansery Anime Archive</p>
+                            <p class="font-fantasy" style="margin-bottom: 0;">5. <code>fantasy</code>: SHANSERY ANIME</p>
+                        </div>
+                        <div class="mini-box">
+                            <p class="small-caps-demo" style="margin-top: 0;">font-variant: small-caps • letter-spacing: 1.5px</p>
+                            <p class="text-demo-prose">
+                                Đoạn văn minh họa <code>text-align: justify</code>, <code>text-indent: 2em</code> và
+                                <code>line-height: 1.8</code> giúp đoạn chữ thoáng, rõ ràng và dễ đọc hơn.
+                            </p>
+                            <p style="margin-bottom: 0;">
+                                <span style="text-decoration: underline; color: #08d9d6;">text-decoration: underline</span> •
+                                <span style="text-transform: uppercase; font-weight: 700; text-shadow: 0 2px 10px #ff2e63;">text-shadow</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 15 ==================== -->
+                <section id="bai-15" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 15: Tạo màu cho chữ và nền</h2>
+                        <span class="lesson-tag css-tag">CSS • Bài 15</span>
+                    </div>
+                    <p>
+                        Sử dụng <code>color</code>, <code>background-color</code> với đủ các hệ màu (tên màu, HEX, RGB/RGBA, HSL/HSLA),
+                        độ mờ <code>opacity</code>, ảnh nền (<code>background-image</code>, <code>background-repeat</code>,
+                        <code>background-size</code>, <code>background-position</code>) và bộ chọn hậu duệ/tổ hợp.
+                    </p>
+<pre class="code-note"><code>.hop-mau {
+  color: #ffffff;
+  background-color: hsla(271, 91%, 65%, 0.25); /* hoặc rgb(), #hex, tên màu */
+  opacity: 0.85;
+}
+.nen-anh {
+  background-image: url("../images/anime-card-1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}</code></pre>
+                    <div class="swatch-grid">
+                        <div class="swatch swatch-name">Tên màu<br><code>crimson</code></div>
+                        <div class="swatch swatch-hex">HEX<br><code>#08d9d6</code></div>
+                        <div class="swatch swatch-rgb">RGB<br><code>rgb(168, 85, 247)</code></div>
+                        <div class="swatch swatch-rgba">RGBA<br><code>rgba(255,46,99,0.45)</code></div>
+                        <div class="swatch swatch-hsl">HSL<br><code>hsl(43, 100%, 60%)</code></div>
+                        <div class="swatch swatch-hsla">HSLA<br><code>hsla(195,95%,50%,0.35)</code></div>
+                    </div>
+
+                    <div class="opacity-bar">
+                        <div class="opacity-item" style="opacity: 1;">opacity: 1.0</div>
+                        <div class="opacity-item" style="opacity: 0.72;">opacity: 0.72</div>
+                        <div class="opacity-item" style="opacity: 0.42;">opacity: 0.42</div>
+                    </div>
+
+                    <div class="bg-demo-card">
+                        <h3 style="margin-top: 0; color: #ffd166;">Khối minh họa Ảnh nền (<code>background-image</code>)</h3>
+                        <p style="margin-bottom: 0;">Kết hợp <code>background-size: cover</code>, <code>background-position: center</code> và <code>background-repeat: no-repeat</code>.</p>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 16 ==================== -->
+                <section id="bai-16" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 16: Định dạng khung (Box Model &amp; Display)</h2>
+                        <span class="lesson-tag css-tag">CSS • Bài 16</span>
+                    </div>
+                    <p>
+                        Mọi phần tử HTML là một khung hộp gồm: Nội dung (<code>width</code>, <code>height</code>) &rarr;
+                        <code>padding</code> &rarr; <code>border</code> (<code>border-width</code>, <code>border-style</code>,
+                        <code>border-color</code>, <code>border-radius</code>) &rarr; <code>margin</code>. Các thuộc tính khung
+                        <strong>không có tính kế thừa</strong>. Thuộc tính <code>display</code> đổi giữa <code>block</code>,
+                        <code>inline</code>, <code>inline-block</code> và <code>none</code>.
+                    </p>
+<pre class="code-note"><code>.khung-hop {
+  width: 520px;
+  padding: 20px;
+  border: 6px solid #ff2e63; /* border-width, border-style, border-color */
+  border-radius: 10px;
+  margin: 16px auto;
+  display: block; /* hoặc inline, inline-block, none */
+}</code></pre>
+                    <div class="box-model-outer">
+                        <strong>margin: 16px auto</strong>
+                        <div class="box-model-margin">
+                            <div style="margin-bottom: 8px; font-weight: 700; color: #ffd6e0;">border: 6px solid #ff2e63 &bull; padding: 20px</div>
+                            <div class="box-model-content">Nội dung Box Model (width / height)</div>
+                        </div>
+                    </div>
+
+                    <div class="border-showcase">
+                        <span class="b-solid">border-style: solid</span>
+                        <span class="b-dashed">border-style: dashed</span>
+                        <span class="b-dotted">border-style: dotted</span>
+                        <span class="b-double">border-style: double</span>
+                    </div>
+
+                    <div class="mini-box" style="margin-top: 14px;">
+                        <span class="inline-demo">inline 1</span>
+                        <span class="inline-demo">inline 2</span>
+                        <div class="block-demo">display: block (xuống dòng mới, chiếm hết chiều ngang)</div>
+                        <div class="inline-block-demo">inline-block A</div>
+                        <div class="inline-block-demo">inline-block B</div>
+                        <div style="margin-top: 10px;">
+                            <button type="button" id="toggle-secret-btn" class="bgm-btn">Ẩn hộp (display: none)</button>
+                            <div id="secret-display-box" class="mini-box" style="margin-top: 8px; border-color: #ffd166;">
+                                Hộp minh họa <code>display: none</code> — bấm nút trên để ẩn hoặc hiện lại hộp này!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 17 ==================== -->
+                <section id="bai-17" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 17: Các mức ưu tiên của bộ chọn</h2>
+                        <span class="lesson-tag css-tag">CSS • Bài 17</span>
+                    </div>
+                    <p>
+                        Thứ tự ưu tiên từ cao xuống thấp: <strong><code>!important</code> &gt; Inline <code>style</code> &gt;
+                        <code>#id</code> &gt; <code>.class</code> / lớp giả (<code>:hover</code>, <code>:active</code>, <code>:focus</code>,
+                        <code>:visited</code>, <code>:nth-child</code>) / thuộc tính (<code>[attr]</code>) &gt; Thẻ (<code>element</code>) /
+                        phần tử giả (<code>::first-letter</code>, <code>::first-line</code>, <code>::before</code>, <code>::after</code>)</strong>.
+                        Cùng trọng số thì quy tắc viết sau thắng (Cascading).
+                    </p>
+<pre class="code-note"><code>p { color: #38bdf8; }                      /* 1. Bộ chọn phần tử */
+.lop-uu-tien { color: #4ade80; }         /* 2. Bộ chọn lớp (thắng thẻ) */
+#id-uu-tien { color: #facc15; }          /* 3. Bộ chọn ID (thắng lớp) */
+[data-rank="S"] { color: #c084fc; }      /* Thuộc tính cùng mức lớp */
+.important-win { color: #ff2e63 !important; } /* Thắng cả Inline style */
+
+/* Bộ chọn tổ hợp &amp; phần tử giả */
+div &gt; p { ... }   h4 + p { ... }   h4 ~ p { ... }
+a:hover { ... }   p::first-letter { font-size: 2.1rem; }</code></pre>
+                    <div class="spec-arena mini-box">
+                        <p>1. Bộ chọn phần tử (<code>.spec-arena p</code>) — xanh dương nhạt.</p>
+                        <p class="lop-uu-tien">2. Bộ chọn lớp (<code>.lop-uu-tien</code>) thắng thẻ — xanh lá.</p>
+                        <p id="id-uu-tien" class="lop-uu-tien">3. Bộ chọn ID (<code>#id-uu-tien</code>) thắng lớp — vàng kim.</p>
+                        <p id="id-uu-tien-2" class="lop-uu-tien" style="color: #f472b6; border-left: 4px solid #f472b6;">4. Inline style (<code>style="color: #f472b6"</code>) thắng cả ID và lớp.</p>
+                        <p data-rank="S" style="margin-top: 0;">4b. Bộ chọn thuộc tính (<code>[data-rank="S"]</code>) &amp; lớp giả (<code>:hover</code>, <code>:active</code>, <code>:focus</code>, <code>:visited</code>).</p>
+                        <p class="important-win" style="color: #94a3b8;">5. Từ khóa <code>!important</code> thắng cả Inline style!</p>
+                        <p class="cascade-demo" style="margin-bottom: 0;">6. Quy tắc thứ tự cuối cùng (Cascading): cùng trọng số, dòng viết sau thắng.</p>
+                    </div>
+
+                    <div class="grid-2" style="margin-top: 14px;">
+                        <div class="mini-box combinator-box">
+                            <h4>Bộ chọn tổ hợp (&gt;, +, ~)</h4>
+                            <p><code>h4 + p</code>: Phần tử liền sau <code>h4</code>.</p>
+                            <p class="sibling-item"><code>h4 ~ p.sibling-item</code>: Các phần tử anh em cùng cấp.</p>
+                        </div>
+                        <div class="mini-box">
+                            <p class="anime-dropcap">
+                                Chữ cái đầu phóng to bằng <code>::first-letter</code> và dòng đầu đổi màu bằng <code>::first-line</code>.
+                                <span class="badge-pseudo">Huy hiệu</span> dùng <code>::before</code> &amp; <code>::after</code>!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BÀI 18 ==================== -->
+                <section id="bai-18" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bài 18: Thực hành tổng hợp thiết kế trang web</h2>
+                        <span class="lesson-tag css-tag">Tổng hợp • Bài 18</span>
+                    </div>
+                    <p>
+                        Xây dựng website hoàn chỉnh gồm nhiều trang HTML (<code>index.html</code>, <code>ky-nang-lap-trinh.html</code>,
+                        <code>clb-anime.html</code>) liên kết thống nhất với tệp <code>css/styles.css</code> gồm các khối
+                        <code>.banner</code>, <code>.row</code>, <code>.block_3</code> (hiệu ứng <code>:hover</code>), <code>.content</code> và <code>footer</code>.
+                    </p>
+<pre class="code-note"><code>.banner { background-image: url("../images/hero-banner.jpg"); background-size: cover; text-align: center; padding: 72px 24px; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+.block_3 { flex: 1 1 280px; padding: 22px; border: 1px solid rgba(8, 217, 214, 0.25); border-radius: 14px; }
+.block_3:hover { transform: translateY(-4px); border-color: #ff2e63; }
+footer { text-align: center; padding: 26px 20px; }</code></pre>
+                </section>
+
+                <!-- ==================== MA TRẬN TỔNG HỢP ==================== -->
+                <section id="ma-tran" class="lesson-section">
+                    <div class="lesson-header">
+                        <h2>Bảng Tổng Hợp Nội Dung Bài 7 – Bài 18</h2>
+                        <span class="lesson-tag">Tra cứu nhanh</span>
+                    </div>
+
+                    <table class="anime-table" border="1">
+                        <caption>Hệ thống kiến thức HTML &amp; CSS Tin học 12 Kết nối tri thức</caption>
+                        <thead>
+                            <tr>
+                                <th>Bài học</th>
+                                <th>Tên bài</th>
+                                <th>Thẻ / Thuộc tính trọng tâm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Bài 7</strong></td><td>HTML và cấu trúc trang web</td><td><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code></td></tr>
+                            <tr><td><strong>Bài 8</strong></td><td>Định dạng văn bản</td><td><code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code></td></tr>
+                            <tr><td><strong>Bài 9</strong></td><td>Tạo danh sách, bảng</td><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> (<code>type</code>, <code>start</code>), <code>&lt;li&gt;</code>, <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>border</code>, <code>colspan</code>, <code>rowspan</code></td></tr>
+                            <tr><td><strong>Bài 10</strong></td><td>Tạo liên kết</td><td><code>&lt;a href&gt;</code>, <code>target="_blank"</code>, neo <code>#id</code>, <code>mailto:</code>, <code>tel:</code>, ảnh làm liên kết, <code>target</code> vào iframe</td></tr>
+                            <tr><td><strong>Bài 11</strong></td><td>Đa phương tiện &amp; khung nội tuyến</td><td><code>&lt;img&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code> (<code>controls</code>, <code>autoplay</code>, <code>loop</code>, <code>muted</code>, <code>poster</code>), <code>&lt;source&gt;</code>, <code>&lt;iframe&gt;</code></td></tr>
+                            <tr><td><strong>Bài 12</strong></td><td>Tạo biểu mẫu</td><td><code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code> (12 kiểu), <code>&lt;select&gt;</code>, <code>&lt;optgroup&gt;</code>, <code>&lt;option&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code></td></tr>
+                            <tr><td><strong>Bài 13</strong></td><td>Khái niệm, vai trò của CSS</td><td>Cú pháp CSS, chú thích <code>/* ... */</code>, 3 cách chèn: Inline, Internal (<code>&lt;style&gt;</code>), External (<code>&lt;link&gt;</code>)</td></tr>
+                            <tr><td><strong>Bài 14</strong></td><td>Định dạng văn bản bằng CSS</td><td>5 họ phông chữ, <code>font-size</code>, <code>font-weight</code>, <code>font-style</code>, <code>font-variant</code>, <code>color</code>, <code>text-align</code>, <code>line-height</code>, <code>text-indent</code>, <code>text-decoration</code>, <code>letter-spacing</code>, <code>text-transform</code>, <code>text-shadow</code></td></tr>
+                            <tr><td><strong>Bài 15</strong></td><td>Tạo màu cho chữ và nền</td><td><code>color</code>, <code>background-color</code> (Tên màu, HEX, RGB/RGBA, HSL/HSLA), <code>opacity</code>, <code>background-image</code>, <code>background-repeat</code>, <code>background-size</code>, <code>background-position</code></td></tr>
+                            <tr><td><strong>Bài 16</strong></td><td>Định dạng khung</td><td>Khối/nội tuyến, <code>display</code> (<code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>none</code>), Box Model (<code>width</code>, <code>height</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code>, <code>margin</code>)</td></tr>
+                            <tr><td><strong>Bài 17</strong></td><td>Các mức ưu tiên của bộ chọn</td><td><code>!important</code> &gt; Inline &gt; <code>#id</code> &gt; <code>.class</code> / lớp giả / thuộc tính &gt; thẻ / phần tử giả; tổ hợp <code>E F</code>, <code>E &gt; F</code>, <code>E + F</code>, <code>E ~ F</code>; Cascading</td></tr>
+                            <tr><td><strong>Bài 18</strong></td><td>Thực hành tổng hợp</td><td>Website đa trang hoàn chỉnh dùng chung <code>css/styles.css</code>, bố cục Banner + Slogan 3 cột + Nội dung + Footer</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </main>
+
+            <!-- ==========================================================
+                 THANH BÊN <aside>
+                 ========================================================== -->
+            <aside class="sidebar-aside" aria-label="Mục lục bài học">
+                <div class="aside-card">
+                    <h3>Mục Lục Bài Học (7–18)</h3>
+                    <ul class="toc-list">
+                        <li><a href="#bai-7">Bài 7: HTML &amp; Cấu trúc web</a></li>
+                        <li><a href="#bai-8">Bài 8: Định dạng văn bản</a></li>
+                        <li><a href="#bai-9">Bài 9: Tạo danh sách, bảng</a></li>
+                        <li><a href="#bai-10">Bài 10: Tạo liên kết</a></li>
+                        <li><a href="#bai-11">Bài 11: Đa phương tiện &amp; Iframe</a></li>
+                        <li><a href="#bai-12">Bài 12: Tạo biểu mẫu (Form)</a></li>
+                        <li><a href="#bai-13">Bài 13: Khái niệm, vai trò CSS</a></li>
+                        <li><a href="#bai-14">Bài 14: Định dạng chữ bằng CSS</a></li>
+                        <li><a href="#bai-15">Bài 15: Tạo màu chữ và nền</a></li>
+                        <li><a href="#bai-16">Bài 16: Định dạng khung (Box)</a></li>
+                        <li><a href="#bai-17">Bài 17: Mức ưu tiên bộ chọn</a></li>
+                        <li><a href="#bai-18">Bài 18: Thực hành tổng hợp</a></li>
+                        <li><a href="#ma-tran">Bảng tra cứu tổng hợp</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p><strong>shansery</strong> &bull; Dự án thi cuối kì I</p>
+        <p>Trang web tạo bởi <strong>ĐÀO VĂN PHÚC</strong> &bull; <strong>Lớp 12A5</strong> &bull; <strong>No copyright</strong></p>
+        <p>
+            <a href="#top">&uarr; Về đầu trang</a> |
+            <a href="index.html">Trang chủ</a> |
+            <a href="ky-nang-lap-trinh.html">Kỹ năng lập trình</a> |
+            <a href="clb-anime.html">CLB Anime</a>
+        </p>
+    </footer>
+
+    <div class="bgm-dock" role="region" aria-label="Trình phát nhạc nền">
+        <div class="bgm-info">
+            <div class="eq-bars" id="bgm-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div>
+                <div class="bgm-title">Nhạc nền Anime — shansery</div>
+                <div class="bgm-sub" id="bgm-status">Đang tải nhạc...</div>
+            </div>
+        </div>
+        <div class="bgm-controls">
+            <button type="button" class="bgm-btn" id="bgm-toggle-btn">▶ Phát nhạc</button>
+            <button type="button" class="bgm-btn" id="bgm-mute-btn">🔊 Âm lượng</button>
+            <audio id="bg-audio" class="bgm-audio-native" controls loop autoplay preload="auto">
+                <source src="media/anime-bgm.mp3" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ thẻ audio HTML5.
+            </audio>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
